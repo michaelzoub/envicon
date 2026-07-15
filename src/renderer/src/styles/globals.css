@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surfaces: white-first, quiet neutral supports */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f7f8;
+  --bg-hover: #f2f2f3;
+
+  /* Text tiers */
+  --fg-primary: #18181b;
+  --fg-secondary: #68686f;
+  --fg-tertiary: #94949b;
+
+  /* Hairlines */
+  --border-default: rgba(18, 18, 22, 0.08);
+  --border-strong: rgba(18, 18, 22, 0.13);
+
+  /* Radii */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+
+  /* Restrained layered shadow scale */
+  --shadow-card:
+    0 1px 1px rgba(18, 18, 22, 0.03),
+    0 2px 6px -2px rgba(18, 18, 22, 0.05),
+    0 12px 24px -16px rgba(18, 18, 22, 0.1);
+  --shadow-pop:
+    0 0 0 1px rgba(18, 18, 22, 0.06),
+    0 2px 6px -2px rgba(18, 18, 22, 0.08),
+    0 16px 32px -16px rgba(18, 18, 22, 0.18);
+  --shadow-bar:
+    0 -1px 0 rgba(18, 18, 22, 0.06),
+    0 -6px 16px -12px rgba(18, 18, 22, 0.12);
+
+  /* Motion */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 18, 22, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 18, 22, 0.18);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--fg-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out-strong),
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2e2e34 0%, #17171a 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 1px #141417,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(18, 18, 22, 0.2);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3a3a41 0%, #232327 100%);
+  box-shadow:
+    0 0 0 1px #141417,
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px -1px rgba(18, 18, 22, 0.28);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--fg-primary);
+  box-shadow:
+    0 0 0 1px var(--border-default),
+    0 1px 2px rgba(18, 18, 22, 0.05);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  box-shadow:
+    0 0 0 1px var(--border-strong),
+    0 1px 3px rgba(18, 18, 22, 0.07);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg-secondary);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--fg-primary);
+}
+
+.btn-danger {
+  background: #ffffff;
+  color: #b91c1c;
+  box-shadow:
+    0 0 0 1px var(--border-default),
+    0 1px 2px rgba(18, 18, 22, 0.05);
+}
+.btn-danger:hover:not(:disabled) {
+  background: #fef2f2;
+  box-shadow:
+    0 0 0 1px rgba(185, 28, 28, 0.25),
+    0 1px 3px rgba(18, 18, 22, 0.07);
+}
+
+/* ------------------------------------------------------------------ */
+/* Inputs                                                              */
+/* ------------------------------------------------------------------ */
+
+.input {
+  background: #ffffff;
+  border: none;
+  border-radius: var(--radius-control);
+  color: var(--fg-primary);
+  box-shadow:
+    inset 0 0 0 1px var(--border-strong),
+    inset 0 1px 2px rgba(18, 18, 22, 0.03);
+  transition: box-shadow 140ms ease, background-color 140ms ease;
+}
+.input::placeholder {
+  color: var(--fg-tertiary);
+}
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--fg-primary),
+    0 0 0 3px rgba(18, 18, 22, 0.1);
+}
+
+input[type='color'] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+}
+
+input[type='range'] {
+  accent-color: var(--fg-primary);
+}
+
+pre {
+  font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion utilities                                                    */
+/* ------------------------------------------------------------------ */
+
+.press-scale {
+  transition: transform 140ms var(--ease-out-strong);
+}
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 180ms var(--ease-out-strong) both;
+}
+.animate-scale-in {
+  animation: scaleIn 160ms var(--ease-out-strong) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

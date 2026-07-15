@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist-electron/
+artifacts/playwright-report/
+artifacts/test-results/
+.DS_Store
+*.log
+.env
+.env.local
